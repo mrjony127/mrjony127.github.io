@@ -1,0 +1,1527 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b0a">
+<title>JONY AHMED | আমার ব্যক্তিগত জগৎ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+
+:root{
+  --bg:#080b0a;
+  --panel:#101613;
+  --panel2:#151d18;
+  --green:#a5ff70;
+  --green2:#52e88a;
+  --white:#f1f5f0;
+  --muted:#a1afa5;
+  --line:rgba(165,255,112,.18);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-weight:700 !important;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Hind Siliguri',sans-serif;
+  overflow-x:hidden;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  font:inherit;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+section{
+  padding:85px 0;
+}
+
+.en{
+  font-family:Arial,sans-serif;
+  font-weight:900 !important;
+  letter-spacing:.5px;
+}
+
+.section-head{
+  margin-bottom:35px;
+}
+
+.section-tag{
+  color:var(--green);
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+.section-title{
+  font-size:clamp(25px,5vw,38px);
+  line-height:1.4;
+}
+
+.section-title span{
+  color:var(--green);
+}
+
+.section-desc{
+  color:var(--muted);
+  margin-top:12px;
+  max-width:650px;
+  line-height:1.9;
+}
+
+/* NAVIGATION */
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(8,11,10,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.navbar{
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  font-size:20px;
+  letter-spacing:2px;
+  color:var(--green);
+}
+
+.logo small{
+  display:block;
+  font-size:8px;
+  letter-spacing:3px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:19px;
+}
+
+.nav-links a{
+  color:#c7d0c8;
+  font-size:12px;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:var(--green);
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  color:var(--green);
+  padding:9px 12px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  padding-top:130px;
+  padding-bottom:70px;
+  display:flex;
+  align-items:center;
+  background:
+    radial-gradient(circle at 80% 15%,rgba(82,232,138,.10),transparent 35%),
+    radial-gradient(circle at 10% 80%,rgba(165,255,112,.06),transparent 35%);
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:50px;
+  align-items:center;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--line);
+  background:rgba(165,255,112,.05);
+  padding:10px 15px;
+  border-radius:4px;
+  color:var(--green);
+  font-size:11px;
+  margin-bottom:25px;
+}
+
+.status-dot{
+  height:8px;
+  width:8px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--green);
+}
+
+.hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(43px,8vw,82px);
+  line-height:1.1;
+  letter-spacing:-3px;
+}
+
+.hero h1 span{
+  display:block;
+  color:var(--green);
+}
+
+.hero-subtitle{
+  font-size:16px;
+  color:var(--muted);
+  margin-top:23px;
+  line-height:2;
+  max-width:550px;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:30px;
+}
+
+.btn{
+  padding:13px 20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font-size:13px;
+  border:1px solid var(--green);
+  transition:.3s;
+  border-radius:4px;
+}
+
+.btn-primary{
+  background:var(--green);
+  color:#081008;
+}
+
+.btn-outline{
+  color:var(--green);
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 22px rgba(165,255,112,.18);
+}
+
+/* TERMINAL */
+
+.terminal{
+  background:#0d120f;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 20px 70px rgba(0,0,0,.4);
+  transform:rotate(1deg);
+}
+
+.terminal-top{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:15px;
+  border-bottom:1px solid var(--line);
+  background:#121a14;
+}
+
+.terminal-circle{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#536457;
+}
+
+.terminal-circle:first-child{background:#ff6969;}
+.terminal-circle:nth-child(2){background:#e9c76a;}
+.terminal-circle:nth-child(3){background:#6ee99b;}
+
+.terminal-title{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.terminal-body{
+  padding:25px;
+  min-height:310px;
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:14px;
+  line-height:2.2;
+}
+
+.terminal-body .green{color:var(--green);}
+.terminal-body .dim{color:#7d8c80;}
+.terminal-body .white{color:#e6eee7;}
+
+.terminal-bottom{
+  padding:13px 20px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+/* QUICK CONTACT */
+
+.quick-contact{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:rgba(165,255,112,.025);
+}
+
+.quick-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:22px 0;
+}
+
+.quick-label{
+  color:var(--green);
+  font-size:13px;
+}
+
+.quick-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.quick-links a{
+  border:1px solid var(--line);
+  padding:9px 14px;
+  font-size:11px;
+  color:#dce6dc;
+  border-radius:3px;
+  transition:.3s;
+}
+
+.quick-links a:hover{
+  background:var(--green);
+  color:#081008;
+}
+
+/* ABOUT */
+
+.about-layout{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:35px;
+}
+
+.about-side{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:28px;
+  border-radius:8px;
+}
+
+.about-symbol{
+  font-family:'Orbitron',sans-serif;
+  font-size:65px;
+  color:var(--green);
+  margin-bottom:20px;
+}
+
+.about-side h3{
+  font-size:21px;
+}
+
+.about-side p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-top:10px;
+}
+
+.about-content{
+  border-left:2px solid var(--green);
+  padding:10px 0 10px 25px;
+}
+
+.about-content p{
+  color:#c3cec5;
+  line-height:2.1;
+  font-size:15px;
+  margin-bottom:18px;
+}
+
+.info-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+
+.info-item{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:14px;
+  border-radius:4px;
+}
+
+.info-item small{
+  color:var(--green);
+  display:block;
+  font-size:10px;
+  margin-bottom:7px;
+}
+
+.info-item strong{
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+/* INTERESTS */
+
+.interest-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.interest{
+  min-height:150px;
+  padding:23px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:6px;
+  transition:.3s;
+}
+
+.interest:hover,
+.project:hover,
+.vision:hover{
+  border-color:var(--green);
+  transform:translateY(-5px);
+}
+
+.interest-icon{
+  color:var(--green);
+  font-size:24px;
+  margin-bottom:18px;
+}
+
+.interest h3{
+  font-size:16px;
+  margin-bottom:8px;
+}
+
+.interest p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* PROJECTS */
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+
+.project{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:7px;
+  transition:.3s;
+}
+
+.project-number{
+  color:var(--green);
+  font-family:'Orbitron',sans-serif;
+  font-size:12px;
+  margin-bottom:23px;
+}
+
+.project h3{
+  font-family:'Orbitron',sans-serif;
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+.project p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.project-tag{
+  display:inline-block;
+  margin-top:18px;
+  color:var(--green);
+  font-size:10px;
+  border:1px solid var(--line);
+  padding:7px 10px;
+}
+
+/* JOURNEY */
+
+.timeline{
+  border-left:1px solid var(--line);
+  margin-left:8px;
+  padding-left:30px;
+}
+
+.timeline-item{
+  position:relative;
+  margin-bottom:35px;
+}
+
+.timeline-item:before{
+  content:"";
+  position:absolute;
+  left:-36px;
+  top:5px;
+  height:11px;
+  width:11px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--green);
+}
+
+.timeline-item small{
+  color:var(--green);
+  font-size:11px;
+}
+
+.timeline-item h3{
+  margin:9px 0;
+  font-size:18px;
+}
+
+.timeline-item p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+/* SKILLS */
+
+.skills-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+}
+
+.skill-intro{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:28px;
+  border-radius:7px;
+}
+
+.skill-intro h3{
+  font-size:21px;
+  line-height:1.6;
+}
+
+.skill-intro p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-top:15px;
+}
+
+.skill-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.skill-tags span{
+  border:1px solid var(--line);
+  padding:9px 12px;
+  color:var(--green);
+  font-size:11px;
+  border-radius:3px;
+}
+
+.skill-note{
+  padding:25px;
+  border-left:2px solid var(--green);
+  background:rgba(165,255,112,.035);
+  color:var(--muted);
+  font-size:14px;
+  line-height:2.2;
+}
+
+/* GAMING + MUSIC */
+
+.gaming-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+
+.game-box{
+  padding:28px;
+  background:linear-gradient(135deg,#142019,#0d120f);
+  border:1px solid var(--line);
+  border-radius:7px;
+}
+
+.game-box .game-label{
+  color:var(--green);
+  font-size:11px;
+  margin-bottom:18px;
+}
+
+.game-box h3{
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;
+  margin-bottom:12px;
+}
+
+.game-box p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.music-box{
+  margin-top:20px;
+  padding:25px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  border-radius:7px;
+}
+
+.music-box h3{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.music-box p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.music-highlight{
+  color:var(--green);
+  font-family:'Orbitron',sans-serif;
+  font-size:13px;
+}
+
+/* VISION */
+
+.vision-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.vision{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:24px;
+  border-radius:6px;
+  transition:.3s;
+}
+
+.vision h3{
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+.vision p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+/* SOCIAL */
+
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.social-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:5px;
+  transition:.3s;
+}
+
+.social-link:hover{
+  background:var(--panel2);
+  border-color:var(--green);
+}
+
+.social-link strong{
+  font-size:13px;
+}
+
+.social-link span{
+  color:var(--green);
+  font-size:10px;
+}
+
+/* CONTACT */
+
+.contact-panel{
+  padding:45px;
+  background:
+    linear-gradient(120deg,rgba(165,255,112,.1),transparent 65%),
+    var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.contact-panel h2{
+  font-size:clamp(23px,4vw,35px);
+}
+
+.contact-panel p{
+  color:var(--muted);
+  font-size:14px;
+  margin-top:12px;
+}
+
+/* FOOTER */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:25px 0;
+}
+
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.footer-inner p{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.footer-logo{
+  color:var(--green);
+  font-family:'Orbitron',sans-serif;
+  font-size:14px;
+}
+
+/* BACK TO TOP */
+
+.top-btn{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:42px;
+  height:42px;
+  background:var(--green);
+  color:#081008;
+  border:0;
+  border-radius:4px;
+  font-size:19px;
+  cursor:pointer;
+  display:none;
+  z-index:900;
+}
+
+/* REVEAL */
+
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    width:100%;
+    padding:22px;
+    background:#0c110e;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .nav-links.active{
+    display:flex;
+  }
+
+  .menu-btn{
+    display:block;
+  }
+
+  .hero-grid,
+  .about-layout,
+  .skills-layout{
+    grid-template-columns:1fr;
+  }
+
+  .terminal{
+    transform:none;
+  }
+
+  .interest-grid,
+  .vision-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .social-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:560px){
+  section{
+    padding:65px 0;
+  }
+
+  .hero{
+    padding-top:115px;
+  }
+
+  .hero-grid{
+    gap:35px;
+  }
+
+  .hero h1{
+    letter-spacing:-2px;
+  }
+
+  .projects-grid,
+  .gaming-grid{
+    grid-template-columns:1fr;
+  }
+
+  .interest-grid,
+  .vision-grid,
+  .social-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .info-list{
+    grid-template-columns:1fr;
+  }
+
+  .contact-panel{
+    padding:27px;
+  }
+
+  .quick-inner{
+    align-items:flex-start;
+  }
+
+  .quick-links{
+    gap:8px;
+  }
+
+  .quick-links a{
+    font-size:10px;
+    padding:8px 10px;
+  }
+
+  .terminal-body{
+    padding:18px;
+    font-size:12px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">
+      JONY.
+      <small>PERSONAL SPACE</small>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">হোম</a>
+      <a href="#about">পরিচয়</a>
+      <a href="#interests">আগ্রহ</a>
+      <a href="#projects">প্রজেক্ট</a>
+      <a href="#journey">যাত্রা</a>
+      <a href="#gaming">গেমিং</a>
+      <a href="#social">সোশ্যাল</a>
+      <a href="#contact">যোগাযোগ</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn">মেনু ☰</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-content reveal">
+      <div class="status">
+        <span class="status-dot"></span>
+        বর্তমানে সক্রিয়
+      </div>
+
+      <h1>
+        JONY
+        <span>AHMED.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        আমি একজন প্রযুক্তিপ্রেমী, নতুন কিছু শেখার আগ্রহী
+        এবং স্বপ্ন নিয়ে এগিয়ে চলা একজন মানুষ।
+        প্রযুক্তি, প্রোগ্রামিং, কৃত্রিম বুদ্ধিমত্তা
+        ও ডিজিটাল দুনিয়া নিয়ে কাজ করতে ভালোবাসি।
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">আমার প্রজেক্ট দেখুন ↗</a>
+        <a href="#contact" class="btn btn-outline">যোগাযোগ করুন</a>
+      </div>
+    </div>
+
+    <div class="terminal reveal">
+      <div class="terminal-top">
+        <span class="terminal-circle"></span>
+        <span class="terminal-circle"></span>
+        <span class="terminal-circle"></span>
+        <span class="terminal-title">JONY_PROFILE</span>
+      </div>
+
+      <div class="terminal-body">
+        <div class="green">root@jony:~$ profile চালু করুন</div>
+        <div class="white">ব্যক্তিগত পরিচিতি লোড হচ্ছে...</div>
+        <br>
+        <div class="dim">// পরিচিতি</div>
+        <div class="white">নাম: JONY AHMED</div>
+        <div class="white">ইউজারনেম: mrjony127</div>
+        <div class="white">দেশ: বাংলাদেশ</div>
+        <br>
+        <div class="dim">// আগ্রহের বিষয়</div>
+        <div class="green">প্রযুক্তি / প্রোগ্রামিং / AI</div>
+        <div class="green">অ্যান্ড্রয়েড / গেমিং / নিরাপত্তা</div>
+        <br>
+        <div class="green">অবস্থা: শেখা চলছে_</div>
+      </div>
+
+      <div class="terminal-bottom">
+        <span>JONY SYSTEM</span>
+        <span>VERSION 1.0</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUICK CONTACT -->
+
+<div class="quick-contact">
+  <div class="container quick-inner">
+    <div class="quick-label">আমার সাথে যুক্ত থাকুন</div>
+    <div class="quick-links">
+      <a href="https://facebook.com/mrjony127" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a>
+      <a href="https://www.tiktok.com/@mrjony127" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
+      <a href="https://t.me/mrjony127" target="_blank" rel="noopener noreferrer">TELEGRAM ↗</a>
+      <a href="https://wa.me/8801318699919" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">01 / ABOUT ME</div>
+      <h2 class="section-title">আমার <span>পরিচয়</span></h2>
+    </div>
+
+    <div class="about-layout reveal">
+
+      <div class="about-side">
+        <div class="about-symbol">JA.</div>
+        <h3>JONY AHMED</h3>
+        <p>
+          নতুন কিছু শেখা, নিজের দক্ষতা বাড়ানো
+          এবং নতুন নতুন ধারণা নিয়ে কাজ করাই আমার পছন্দ।
+        </p>
+      </div>
+
+      <div class="about-content">
+        <p>
+          আমি বাংলাদেশের একজন শিক্ষার্থী। প্রযুক্তি এবং
+          ডিজিটাল দুনিয়ার প্রতি আমার বিশেষ আগ্রহ রয়েছে।
+          অবসর সময়ে নতুন কিছু শেখার চেষ্টা করি।
+        </p>
+
+        <p>
+          কৃত্রিম বুদ্ধিমত্তা, প্রোগ্রামিং, ওয়েবসাইট তৈরি,
+          অ্যান্ড্রয়েড অ্যাপ এবং ডিজিটাল নিরাপত্তা নিয়ে
+          জানতে ও কাজ করতে ভালো লাগে।
+        </p>
+
+        <p>
+          আমার জীবনের অন্যতম লক্ষ্য বাংলাদেশ সেনাবাহিনীতে
+          যোগ দেওয়া। নিজের মধ্যে শৃঙ্খলা, দায়িত্ববোধ
+          এবং আত্মবিশ্বাস তৈরি করে সামনে এগিয়ে যেতে চাই।
+        </p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <small>নাম</small>
+            <strong>JONY AHMED</strong>
+          </div>
+
+          <div class="info-item">
+            <small>ইউজারনেম</small>
+            <strong>mrjony127</strong>
+          </div>
+
+          <div class="info-item">
+            <small>দেশ</small>
+            <strong>বাংলাদেশ</strong>
+          </div>
+
+          <div class="info-item">
+            <small>শিক্ষা</small>
+            <strong>একাদশ শ্রেণি</strong>
+          </div>
+
+          <div class="info-item">
+            <small>ভাষা</small>
+            <strong>বাংলা ও ইংরেজি</strong>
+          </div>
+
+          <div class="info-item">
+            <small>লক্ষ্য</small>
+            <strong>নিজেকে উন্নত করা</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+
+<section id="interests">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">02 / INTERESTS</div>
+      <h2 class="section-title">আমার <span>আগ্রহের জগৎ</span></h2>
+      <p class="section-desc">
+        যেসব বিষয় আমাকে নতুন কিছু জানতে এবং শিখতে অনুপ্রাণিত করে।
+      </p>
+    </div>
+
+    <div class="interest-grid">
+
+      <div class="interest reveal">
+        <div class="interest-icon">⌘</div>
+        <h3>কৃত্রিম বুদ্ধিমত্তা</h3>
+        <p>AI প্রযুক্তি, স্মার্ট অ্যাসিস্ট্যান্ট এবং নতুন নতুন AI টুল নিয়ে আগ্রহী।</p>
+      </div>
+
+      <div class="interest reveal">
+        <div class="interest-icon">&lt;/&gt;</div>
+        <h3>প্রোগ্রামিং</h3>
+        <p>কোডিং শেখা এবং নিজের চিন্তাকে বাস্তব প্রজেক্টে রূপ দেওয়া।</p>
+      </div>
+
+      <div class="interest reveal">
+        <div class="interest-icon">◈</div>
+        <h3>ওয়েব ডেভেলপমেন্ট</h3>
+        <p>নিজের ওয়েবসাইট এবং আকর্ষণীয় ডিজিটাল অভিজ্ঞতা তৈরি করা।</p>
+      </div>
+
+      <div class="interest reveal">
+        <div class="interest-icon">▣</div>
+        <h3>অ্যান্ড্রয়েড</h3>
+        <p>মোবাইল অ্যাপ্লিকেশন এবং অ্যান্ড্রয়েড প্রযুক্তি নিয়ে কাজ করা।</p>
+      </div>
+
+      <div class="interest reveal">
+        <div class="interest-icon">◎</div>
+        <h3>গেমিং</h3>
+        <p>স্ট্র্যাটেজি গেম, বেস ডিজাইন এবং নতুন গেমিং অভিজ্ঞতা।</p>
+      </div>
+
+      <div class="interest reveal">
+        <div class="interest-icon">⌑</div>
+        <h3>ডিজিটাল নিরাপত্তা</h3>
+        <p>অনলাইন গোপনীয়তা, নিরাপদ সিস্টেম এবং তথ্য সুরক্ষা সম্পর্কে শেখা।</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">03 / PROJECTS</div>
+      <h2 class="section-title">আমার <span>প্রজেক্টসমূহ</span></h2>
+      <p class="section-desc">
+        নিজের চিন্তা ও আগ্রহ থেকে তৈরি করা কিছু ব্যক্তিগত প্রজেক্ট।
+      </p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project reveal">
+        <div class="project-number">PROJECT / 001</div>
+        <h3>JONY AI</h3>
+        <p>
+          নিজের জন্য একটি অ্যান্ড্রয়েড AI অ্যাসিস্ট্যান্ট তৈরির
+          পরিকল্পনা। বাংলা ও ইংরেজি ভয়েস কমান্ড,
+          অনলাইন এবং অফলাইন সুবিধা যুক্ত করার লক্ষ্য।
+        </p>
+        <span class="project-tag">ANDROID / AI</span>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-number">PROJECT / 002</div>
+        <h3>JONY HACKER VAULT</h3>
+        <p>
+          ব্যক্তিগত ছবি ও ফাইল সংরক্ষণের জন্য একটি
+          প্রাইভেট ভল্ট ওয়েবসাইটের ধারণা।
+          বিভিন্ন ডিভাইস থেকে ব্যবহারের সুবিধা রাখার পরিকল্পনা।
+        </p>
+        <span class="project-tag">WEB / STORAGE</span>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-number">PROJECT / 003</div>
+        <h3>JONY SECURE SYSTEM</h3>
+        <p>
+          PIN-ভিত্তিক নিরাপত্তা ব্যবস্থা এবং
+          Matrix-অনুপ্রাণিত ডিজাইনে একটি ব্যক্তিগত
+          সিকিউরিটি ইন্টারফেস তৈরির ধারণা।
+        </p>
+        <span class="project-tag">SECURITY / DESIGN</span>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-number">PROJECT / 004</div>
+        <h3>JONY MAIL</h3>
+        <p>
+          নিজের জন্য একটি ইমেইল ওয়েবসাইট ও ব্যাকএন্ড
+          তৈরি করার প্রজেক্ট। নিজস্ব ডিজিটাল অভিজ্ঞতা
+          তৈরির একটি প্রচেষ্টা।
+        </p>
+        <span class="project-tag">WEB / BACKEND</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+
+<section id="journey">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">04 / MY JOURNEY</div>
+      <h2 class="section-title">আমার <span>এগিয়ে চলা</span></h2>
+    </div>
+
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <small>শিক্ষাজীবন</small>
+        <h3>পড়াশোনা</h3>
+        <p>নিজের শিক্ষাজীবন চালিয়ে যাচ্ছি এবং ভবিষ্যতের জন্য প্রস্তুতি নিচ্ছি।</p>
+      </div>
+
+      <div class="timeline-item">
+        <small>প্রযুক্তি</small>
+        <h3>ডিজিটাল দুনিয়া সম্পর্কে শেখা</h3>
+        <p>AI, প্রোগ্রামিং, ওয়েবসাইট এবং অ্যান্ড্রয়েড প্রযুক্তি নিয়ে শেখার চেষ্টা করছি।</p>
+      </div>
+
+      <div class="timeline-item">
+        <small>ব্যক্তিগত প্রজেক্ট</small>
+        <h3>নিজের ধারণা বাস্তবায়ন</h3>
+        <p>নিজের আইডিয়া দিয়ে ওয়েবসাইট, অ্যাপ এবং বিভিন্ন ডিজিটাল প্রজেক্ট তৈরি করছি।</p>
+      </div>
+
+      <div class="timeline-item">
+        <small>ভবিষ্যৎ</small>
+        <h3>লক্ষ্যের পথে এগিয়ে যাওয়া</h3>
+        <p>নিজের দক্ষতা, জ্ঞান এবং শৃঙ্খলা প্রতিনিয়ত উন্নত করার চেষ্টা।</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">05 / SKILLS</div>
+      <h2 class="section-title">যা যা <span>শিখছি</span></h2>
+    </div>
+
+    <div class="skills-layout reveal">
+
+      <div class="skill-intro">
+        <h3>প্রতিদিন নতুন কিছু শেখার চেষ্টা করি।</h3>
+        <p>
+          প্রযুক্তি সম্পর্কে জ্ঞান বাড়ানো এবং বাস্তবে
+          ব্যবহার করার জন্য বিভিন্ন বিষয় অনুশীলন করছি।
+        </p>
+
+        <div class="skill-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JAVASCRIPT</span>
+          <span>JAVA</span>
+          <span>ANDROID</span>
+          <span>AI TOOLS</span>
+          <span>FIREBASE</span>
+          <span>GITHUB</span>
+        </div>
+      </div>
+
+      <div class="skill-note">
+        <p>
+          আমি এখনো শিখছি। প্রতিটি নতুন কাজের মাধ্যমে
+          নিজের অভিজ্ঞতা বাড়াতে চাই।
+          ভুল থেকে শেখা এবং ধীরে ধীরে ভালো কিছু তৈরি করাই আমার উদ্দেশ্য।
+        </p>
+        <br>
+        <p>
+          <span style="color:var(--green)">আমার পদ্ধতি:</span>
+          শেখা — অনুশীলন — তৈরি করা — উন্নতি করা।
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GAMING -->
+
+<section id="gaming">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">06 / GAMING & MUSIC</div>
+      <h2 class="section-title">গেমিং ও <span>গানের জগৎ</span></h2>
+    </div>
+
+    <div class="gaming-grid">
+
+      <div class="game-box reveal">
+        <div class="game-label">আমার পছন্দের গেম</div>
+        <h3>CLASH OF CLANS</h3>
+        <p>
+          বেস ডিজাইন, Town Hall আপগ্রেড,
+          ক্ল্যান কার্যক্রম এবং স্ট্র্যাটেজি গেমপ্লে
+          আমার পছন্দের বিষয়।
+        </p>
+      </div>
+
+      <div class="game-box reveal">
+        <div class="game-label">গেমিং পরিচিতি</div>
+        <h3>SRM SPIDER</h3>
+        <p>
+          আমার গেমিং পরিচিতি SRM SPIDER
+          এবং SRM JONY। গেমিংয়ের মধ্যে
+          নতুন কৌশল ও বেস ডিজাইন উপভোগ করি।
+        </p>
+      </div>
+
+    </div>
+
+    <div class="music-box reveal">
+      <div>
+        <h3>আমার পছন্দের ব্যান্ড</h3>
+        <p>
+          প্রিয় ব্যান্ড: HIGHWAY<br>
+          অন্যান্য ব্যান্ড: BAND LALON, SHONAR BANGLA CIRCUS
+        </p>
+      </div>
+
+      <div class="music-highlight">
+        FAVORITE SONG<br>
+        VILLAIN
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FUTURE VISION -->
+
+<section id="vision">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">07 / FUTURE VISION</div>
+      <h2 class="section-title">আমার <span>ভবিষ্যৎ স্বপ্ন</span></h2>
+    </div>
+
+    <div class="vision-grid">
+
+      <div class="vision reveal">
+        <h3>০১ — বাংলাদেশ সেনাবাহিনী</h3>
+        <p>
+          বাংলাদেশ সেনাবাহিনীতে যোগ দেওয়ার স্বপ্ন নিয়ে
+          নিজেকে শারীরিক ও মানসিকভাবে প্রস্তুত করার ইচ্ছা।
+        </p>
+      </div>
+
+      <div class="vision reveal">
+        <h3>০২ — প্রযুক্তি</h3>
+        <p>
+          প্রোগ্রামিংয়ের দক্ষতা বাড়ানো এবং
+          নিজের তৈরি কার্যকর অ্যাপ ও ওয়েবসাইট তৈরি করা।
+        </p>
+      </div>
+
+      <div class="vision reveal">
+        <h3>০৩ — নিজের উন্নতি</h3>
+        <p>
+          আরও দক্ষ, দায়িত্বশীল, আত্মবিশ্বাসী
+          এবং শৃঙ্খলাপূর্ণ মানুষ হিসেবে নিজেকে গড়ে তোলা।
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+
+<section id="social">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <div class="section-tag">08 / SOCIAL NETWORK</div>
+      <h2 class="section-title">আমাকে <span>খুঁজে নিন</span></h2>
+      <p class="section-desc">
+        আমার সামাজিক যোগাযোগমাধ্যমের অ্যাকাউন্টগুলো।
+      </p>
+    </div>
+
+    <div class="social-grid">
+
+      <a class="social-link reveal" href="https://facebook.com/mrjony127" target="_blank" rel="noopener noreferrer">
+        <strong>FACEBOOK</strong><span>OPEN ↗</span>
+      </a>
+
+      <a class="social-link reveal" href="https://www.tiktok.com/@mrjony127" target="_blank" rel="noopener noreferrer">
+        <strong>TIKTOK</strong><span>OPEN ↗</span>
+      </a>
+
+      <a class="social-link reveal" href="https://t.me/mrjony127" target="_blank" rel="noopener noreferrer">
+        <strong>TELEGRAM</strong><span>OPEN ↗</span>
+      </a>
+
+      <a class="social-link reveal" href="https://wa.me/8801318699919" target="_blank" rel="noopener noreferrer">
+        <strong>WHATSAPP</strong><span>OPEN ↗</span>
+      </a>
+
+      <a class="social-link reveal" href="https://github.com/mrjony127" target="_blank" rel="noopener noreferrer">
+        <strong>GITHUB</strong><span>OPEN ↗</span>
+      </a>
+
+      <a class="social-link reveal" href="https://instagram.com/mrjony_127" target="_blank" rel="noopener noreferrer">
+        <strong>INSTAGRAM</strong><span>OPEN ↗</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-panel reveal">
+      <div>
+        <div class="section-tag">09 / CONTACT</div>
+        <h2>চলুন যোগাযোগ করি।</h2>
+        <p>কোনো কথা, আইডিয়া কিংবা প্রজেক্ট নিয়ে যোগাযোগ করতে পারেন।</p>
+      </div>
+
+      <a class="btn btn-primary"
+         href="https://wa.me/8801318699919"
+         target="_blank"
+         rel="noopener noreferrer">
+        মেসেজ পাঠান ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">JONY AHMED.</div>
+    <p>© <span id="year"></span> JONY AHMED. সর্বস্বত্ব সংরক্ষিত।</p>
+    <p>নিজের স্বপ্নের পথে।</p>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="উপরে যান">↑</button>
+
+<script>
+// মোবাইল মেনু
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menuBtn.textContent = navLinks.classList.contains("active")
+    ? "বন্ধ করুন ✕"
+    : "মেনু ☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "মেনু ☰";
+  });
+});
+
+// স্ক্রল অ্যানিমেশন
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold:0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+// উপরে যাওয়ার বাটন
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 450 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+});
+
+// বর্তমান বছর
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
