@@ -5,6 +5,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080b0a">
+<meta name="description" content="JONY AHMED-এর ব্যক্তিগত ওয়েবসাইট — প্রযুক্তি, প্রোগ্রামিং, কৃত্রিম বুদ্ধিমত্তা, ওয়েব ডেভেলপমেন্ট, গেমিং ও আমার প্রজেক্টসমূহ।">
+<meta name="author" content="JONY AHMED">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mrjony127.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23080b0a'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='%23a5ff70' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JONY AHMED">
+<meta property="og:title" content="JONY AHMED | আমার ব্যক্তিগত জগৎ">
+<meta property="og:description" content="প্রযুক্তি, প্রোগ্রামিং, AI, ওয়েব ডেভেলপমেন্ট ও গেমিং — আমার প্রজেক্ট আর আমার যাত্রা।">
+<meta property="og:url" content="https://mrjony127.github.io/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/210587799?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JONY AHMED | আমার ব্যক্তিগত জগৎ">
+<meta name="twitter:description" content="প্রযুক্তি, প্রোগ্রামিং, AI ও আমার প্রজেক্টসমূহ।">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/210587799?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"JONY AHMED","url":"https://mrjony127.github.io/","image":"https://avatars.githubusercontent.com/u/210587799?v=4","sameAs":["https://github.com/mrjony127","https://facebook.com/mrjony127","https://www.tiktok.com/@mrjony127","https://t.me/mrjony127","https://instagram.com/mrjony_127"]}
+</script>
+
 <title>JONY AHMED | আমার ব্যক্তিগত জগৎ</title>
 
 <style>
@@ -25,7 +46,6 @@
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-weight:700 !important;
 }
 
 html{
@@ -60,7 +80,7 @@ section{
 
 .en{
   font-family:Arial,sans-serif;
-  font-weight:900 !important;
+  font-weight:900;
   letter-spacing:.5px;
 }
 
@@ -805,6 +825,21 @@ footer{
   transform:translateY(0);
 }
 
+
+/* VERSION 2.0 UPDATES */
+h1,h2,h3,strong,.btn,.logo{font-weight:700}
+p{font-weight:500}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.profile-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--green);display:block;margin:4px 0 16px;box-shadow:0 0 24px rgba(165,255,112,.25)}
+.project-status{display:inline-block;margin-left:8px;color:#080b0a;background:var(--green);font-size:10px;font-weight:700;padding:7px 10px;border-radius:999px}
+.project-link{display:inline-block;margin-top:16px;margin-left:10px;color:var(--green);font-size:13px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:2px}
+.project-link:hover{border-color:var(--green)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none !important}
+}
+
 /* MOBILE */
 
 @media(max-width:850px){
@@ -909,6 +944,7 @@ footer{
   }
 }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 
 <body>
@@ -931,7 +967,7 @@ footer{
       <a href="#contact">যোগাযোগ</a>
     </nav>
 
-    <button class="menu-btn" id="menuBtn">মেনু ☰</button>
+    <button class="menu-btn" id="menuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="মেনু খুলুন বা বন্ধ করুন">মেনু ☰</button>
   </div>
 </header>
 
@@ -975,6 +1011,7 @@ footer{
       </div>
 
       <div class="terminal-body">
+        <img class="profile-photo" src="https://avatars.githubusercontent.com/u/210587799?v=4" alt="JONY AHMED-এর প্রোফাইল ছবি" width="76" height="76" loading="lazy">
         <div class="green">root@jony:~$ profile চালু করুন</div>
         <div class="white">ব্যক্তিগত পরিচিতি লোড হচ্ছে...</div>
         <br>
@@ -992,7 +1029,7 @@ footer{
 
       <div class="terminal-bottom">
         <span>JONY SYSTEM</span>
-        <span>VERSION 1.0</span>
+        <span>VERSION 2.0</span>
       </div>
     </div>
 
@@ -1162,46 +1199,50 @@ footer{
 
       <div class="project reveal">
         <div class="project-number">PROJECT / 001</div>
-        <h3>JONY AI</h3>
+        <h3>আমার ব্যক্তিগত ওয়েবসাইট</h3>
         <p>
-          নিজের জন্য একটি অ্যান্ড্রয়েড AI অ্যাসিস্ট্যান্ট তৈরির
-          পরিকল্পনা। বাংলা ও ইংরেজি ভয়েস কমান্ড,
-          অনলাইন এবং অফলাইন সুবিধা যুক্ত করার লক্ষ্য।
+          এই ওয়েবসাইটটাই — আমার পরিচয়, আগ্রহ, প্রজেক্ট আর
+          ভবিষ্যৎ স্বপ্ন এক জায়গায়। HTML, CSS ও JavaScript দিয়ে তৈরি,
+          GitHub Pages-এ লাইভ।
         </p>
-        <span class="project-tag">ANDROID / AI</span>
+        <span class="project-tag">WEB / HTML · CSS · JS</span>
+        <span class="project-status">লাইভ</span>
+        <a class="project-link" href="https://mrjony127.github.io/" target="_blank" rel="noopener noreferrer">সাইট দেখুন ↗</a>
       </div>
 
       <div class="project reveal">
         <div class="project-number">PROJECT / 002</div>
-        <h3>JONY HACKER VAULT</h3>
+        <h3>JONY MAIL</h3>
         <p>
-          ব্যক্তিগত ছবি ও ফাইল সংরক্ষণের জন্য একটি
-          প্রাইভেট ভল্ট ওয়েবসাইটের ধারণা।
-          বিভিন্ন ডিভাইস থেকে ব্যবহারের সুবিধা রাখার পরিকল্পনা।
+          এক ড্যাশবোর্ড থেকে Gmail অ্যাকাউন্ট ম্যানেজ করার
+          ওয়েব অ্যাপ — নিজের তৈরি ফ্রন্টএন্ড ও ব্যাকএন্ডসহ।
         </p>
-        <span class="project-tag">WEB / STORAGE</span>
+        <span class="project-tag">WEB / BACKEND</span>
+        <span class="project-status">তৈরি করা হয়েছে</span>
+        <a class="project-link" href="https://github.com/mrjony127" target="_blank" rel="noopener noreferrer">GitHub-এ আমি ↗</a>
       </div>
 
       <div class="project reveal">
         <div class="project-number">PROJECT / 003</div>
-        <h3>JONY SECURE SYSTEM</h3>
+        <h3>ONLINE VAULT</h3>
         <p>
-          PIN-ভিত্তিক নিরাপত্তা ব্যবস্থা এবং
-          Matrix-অনুপ্রাণিত ডিজাইনে একটি ব্যক্তিগত
-          সিকিউরিটি ইন্টারফেস তৈরির ধারণা।
+          নিজের অ্যাকাউন্টের তথ্য নিরাপদে রাখার জন্য
+          Firebase-ভিত্তিক প্রাইভেট ক্লাউড ভল্ট ওয়েব অ্যাপ।
         </p>
-        <span class="project-tag">SECURITY / DESIGN</span>
+        <span class="project-tag">WEB / FIREBASE</span>
+        <span class="project-status">প্রাইভেট প্রজেক্ট</span>
       </div>
 
       <div class="project reveal">
         <div class="project-number">PROJECT / 004</div>
-        <h3>JONY MAIL</h3>
+        <h3>JONY AI</h3>
         <p>
-          নিজের জন্য একটি ইমেইল ওয়েবসাইট ও ব্যাকএন্ড
-          তৈরি করার প্রজেক্ট। নিজস্ব ডিজিটাল অভিজ্ঞতা
-          তৈরির একটি প্রচেষ্টা।
+          নিজের জন্য একটি অ্যান্ড্রয়েড AI অ্যাসিস্ট্যান্ট তৈরির
+          পরিকল্পনা। বাংলা ও ইংরেজি ভয়েস কমান্ড,
+          অনলাইন এবং অফলাইন সুবিধা যুক্ত করার লক্ষ্য।
         </p>
-        <span class="project-tag">WEB / BACKEND</span>
+        <span class="project-tag">ANDROID / AI</span>
+        <span class="project-status">পরিকল্পনায়</span>
       </div>
 
     </div>
@@ -1460,7 +1501,7 @@ footer{
   <div class="container footer-inner">
     <div class="footer-logo">JONY AHMED.</div>
     <p>© <span id="year"></span> JONY AHMED. সর্বস্বত্ব সংরক্ষিত।</p>
-    <p>নিজের স্বপ্নের পথে।</p>
+    <p>নিজের স্বপ্নের পথে। · সর্বশেষ আপডেট: ডিসেম্বর ২০২৬</p>
   </div>
 </footer>
 
@@ -1474,6 +1515,7 @@ const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("active");
+  menuBtn.setAttribute("aria-expanded", navLinks.classList.contains("active"));
   menuBtn.textContent = navLinks.classList.contains("active")
     ? "বন্ধ করুন ✕"
     : "মেনু ☰";
@@ -1482,6 +1524,7 @@ menuBtn.addEventListener("click", () => {
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.textContent = "মেনু ☰";
   });
 });
