@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jony ❤️ Nisa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Hind Siliguri',system-ui,sans-serif}
+body{background:linear-gradient(160deg,#1a0b2e,#3b0f4f 55%,#12071f);color:#fff;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:18px;text-align:center}
+header h1{font-size:26px;background:linear-gradient(90deg,#ff7ac8,#b388ff,#6ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pick{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+#pick p{opacity:.85}
+.card{width:min(320px,90vw);padding:26px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);text-align:center;cursor:pointer;font-size:24px;font-weight:700;color:#fff;transition:.2s}
+.card:active{transform:scale(.97)}
+.card small{display:block;font-size:14px;font-weight:400;opacity:.8;margin-top:6px}
+#chat{flex:1;display:none;flex-direction:column;max-width:640px;width:100%;margin:0 auto}
+#who{padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+#who button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:12px;padding:7px 14px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:78%;padding:10px 14px;border-radius:18px;line-height:1.45;word-break:break-word}
+.msg .nm{font-size:11px;opacity:.75;display:block;margin-bottom:2px}
+.me{align-self:flex-end;background:linear-gradient(135deg,#ff4fa3,#8b5cf6);border-bottom-right-radius:5px}
+.them{align-self:flex-start;background:rgba(255,255,255,.14);border-bottom-left-radius:5px}
+#bar{display:flex;gap:9px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#txt{flex:1;border:0;border-radius:22px;padding:13px 17px;font-size:16px;background:rgba(255,255,255,.13);color:#fff;outline:none}
+#txt::placeholder{color:rgba(255,255,255,.55)}
+#send{border:0;border-radius:50%;width:50px;height:50px;font-size:20px;background:linear-gradient(135deg,#ff4fa3,#8b5cf6);color:#fff;cursor:pointer}
+#status{text-align:center;font-size:12px;opacity:.65;padding-bottom:6px}
+</style>
+</head>
+<body>
+<header><h1>Jony ❤️ Nisa</h1></header>
+
+<div id="pick">
+  <p>তুমি কে</p>
+  <button class="card" onclick="enter('Nisa')">Nisa<small>আমি নিসা</small></button>
+  <button class="card" onclick="enter('Jony')">Jony<small>আমি জনি</small></button>
+</div>
+
+<div id="chat">
+  <div id="who"><span id="meName"></span><button onclick="location.reload()">বদলাও</button></div>
+  <div id="msgs"></div>
+  <div id="status"></div>
+  <div id="bar">
+    <input id="txt" placeholder="মেসেজ লেখো" autocomplete="off">
+    <button id="send" onclick="send()">➤</button>
+  </div>
+</div>
+
+<script>
+const TOPIC = "jony-nisa-0f5a3043c7c2";
+const BASE = "https://ntfy.sh/" + TOPIC;
+let me = localStorage.getItem("jn_name") || "";
+const seen = new Set();
+
+function enter(name){
+  me = name;
+  localStorage.setItem("jn_name", name);
+  document.getElementById("pick").style.display = "none";
+  document.getElementById("chat").style.display = "flex";
+  document.getElementById("meName").textContent = name;
+  loadHistory();
+  subscribe();
+  document.getElementById("txt").focus();
+}
+if(me) enter(me);
+
+function addMsg(sender, text, id){
+  if(id && seen.has(id)) return;
+  if(id) seen.add(id);
+  const box = document.getElementById("msgs");
+  const d = document.createElement("div");
+  d.className = "msg " + (sender === me ? "me" : "them");
+  const nm = document.createElement("span");
+  nm.className = "nm"; nm.textContent = sender;
+  d.appendChild(nm);
+  d.appendChild(document.createTextNode(text));
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function handle(raw){
+  try{
+    const m = JSON.parse(raw);
+    if(m.sender && m.text) addMsg(m.sender, m.text, m.id);
+  }catch(e){}
+}
+
+async function loadHistory(){
+  try{
+    const r = await fetch(BASE + "/json?poll=1&since=all");
+    const t = await r.text();
+    t.trim().split("\n").forEach(line=>{
+      if(!line) return;
+      try{ const ev = JSON.parse(line); if(ev.event==="message") handle(ev.message); }catch(e){}
+    });
+  }catch(e){}
+}
+
+function subscribe(){
+  const es = new EventSource(BASE + "/sse");
+  es.onopen = ()=> document.getElementById("status").textContent = "অনলাইন";
+  es.onerror = ()=> document.getElementById("status").textContent = "আবার যুক্ত হচ্ছে";
+  es.onmessage = e=>{
+    try{ const ev = JSON.parse(e.data); if(ev.event==="message") handle(ev.message); }catch(err){}
+  };
+}
+
+async function send(){
+  const input = document.getElementById("txt");
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = "";
+  const payload = JSON.stringify({sender: me, text: text, id: Date.now()+"-"+Math.random().toString(36).slice(2,8)});
+  addMsg(me, text, JSON.parse(payload).id);
+  try{
+    await fetch(BASE, {method:"POST", body: payload});
+  }catch(e){
+    document.getElementById("status").textContent = "পাঠানো যায়নি আবার চেষ্টা করো";
+  }
+}
+document.getElementById("txt").addEventListener("keydown", e=>{
+  if(e.key === "Enter") send();
+});
+</script>
+</body>
+</html>
